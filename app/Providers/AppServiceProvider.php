@@ -28,8 +28,9 @@ class AppServiceProvider extends ServiceProvider
         }
 
         // Allow public access to Scramble API docs in all environments.
-        // Scramble checks the 'viewApiDocs' gate before rendering /docs/api.
-        Gate::define('viewApiDocs', function () {
+        // $user = null is required — Gate::allows() returns false for unauthenticated
+        // requests unless the closure explicitly accepts a nullable user.
+        Gate::define('viewApiDocs', function ($user = null) {
             return true;
         });
     }
