@@ -1,5 +1,11 @@
 [deploy]
-startCommand = "php artisan config:cache && php artisan migrate --force && php artisan serve --host=0.0.0.0 --port=$PORT"
+# Run migrations before each deployment (non-blocking, production-safe)
+preDeployCommand = "php artisan migrate --force"
+
+# Let Railpack use FrankenPHP (production server) as the default
+# php artisan serve is dev-only — FrankenPHP handles concurrent requests properly
+startCommand = "frankenphp run --config /Caddyfile"
+
 healthcheckPath = "/up"
 healthcheckTimeout = 100
 restartPolicyType = "ON_FAILURE"
