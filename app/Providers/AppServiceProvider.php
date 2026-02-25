@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -20,8 +21,14 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        // Allow public access to API documentation in all environments.
-        // Scramble checks the 'viewApiDocs' gate — returning true opens it to everyone.
+        // Force HTTPS in production so asset URLs (CSS/JS) are generated
+        // with https:// instead of http:// — required when behind Railway's proxy.
+        if ($this->app->environment('production')) {
+            URL::forceScheme('https');
+        }
+
+        // Allow public access to Scramble API docs in all environments.
+        // Scramble checks the 'viewApiDocs' gate before rendering /docs/api.
         Gate::define('viewApiDocs', function () {
             return true;
         });
