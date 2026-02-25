@@ -2,7 +2,7 @@
 
 namespace App\Providers;
 
-use Dedoc\Scramble\Scramble;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -21,8 +21,8 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         // Allow public access to API documentation in all environments.
-        // This is a public API with no authentication, so docs are open to everyone.
-        Scramble::auth(function () {
+        // Scramble checks the 'viewApiDocs' gate — returning true opens it to everyone.
+        Gate::define('viewApiDocs', function () {
             return true;
         });
     }
